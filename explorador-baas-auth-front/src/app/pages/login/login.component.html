@@ -1,0 +1,21 @@
+<div class="contenedor">
+  <div class="tarjeta">
+    <h2>Login</h2>
+    <p class="sub">Ingresa usuario y contraseña para obtener el token.</p>
+
+    <label>
+      Usuario
+      <input [(ngModel)]="nombreUsuario" placeholder="Ej: miguel" />
+    </label>
+
+    <label>
+      Contraseña
+      <input [(ngModel)]="password" type="password" placeholder="Ej: 1234" />
+    </label>
+
+    <button (click)="entrar()" [disabled]="cargando">Entrar</button>
+
+    <p *ngIf="cargando" class="estado">Cargando...</p>
+    <p *ngIf="errorMensaje" class="error">{{ errorMensaje }}</p>
+  </div>
+</div>

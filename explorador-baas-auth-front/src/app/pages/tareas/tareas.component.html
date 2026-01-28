@@ -1,0 +1,39 @@
+<div class="contenedor">
+  <header class="barra">
+    <div>
+      <h2>Tareas</h2>
+      <p class="sub">Usuario: <strong>{{ usuario || 'N/A' }}</strong></p>
+    </div>
+
+    <button class="btn-sec" (click)="logout()">Cerrar sesión</button>
+  </header>
+
+  <section class="tarjeta crear">
+    <input [(ngModel)]="nuevoTitulo" placeholder="Nueva tarea..." />
+    <button (click)="crear()" [disabled]="cargando">Agregar</button>
+  </section>
+
+  <p *ngIf="cargando" class="estado">Cargando...</p>
+  <p *ngIf="errorMensaje" class="error">{{ errorMensaje }}</p>
+
+  <section class="lista">
+    <div class="tarjeta item" *ngFor="let t of tareas">
+      <label class="check">
+        <input type="checkbox" [checked]="t.completada" (change)="toggle(t)" />
+        <span [class.done]="t.completada">Completada</span>
+      </label>
+
+      <input class="titulo"
+        [value]="t.titulo"
+        (change)="editarTitulo(t, ($event.target).value)"
+        />
+
+
+      <button class="btn-del" (click)="eliminar(t)" [disabled]="cargando">Eliminar</button>
+    </div>
+
+    <p *ngIf="!cargando && !errorMensaje && tareas.length === 0" class="estado">
+      No tienes tareas aún.
+    </p>
+  </section>
+</div>
